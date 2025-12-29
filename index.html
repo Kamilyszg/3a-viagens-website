@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+        <meta lang="pt-br">
+
+        <link rel="stylesheet" href="./styles/style.css">
+        <link rel="shortcut icon" href="./assets/favicon.ico" type="image/x-icon">
+        <link href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css" rel="stylesheet">
+
+        <title>3AViagens - Tornando seu sonho de viagem em realidade!</title>
+    </head>
+    <body>
+        <header id="navbar" class=" fixed w-full top-0 left-0 z-50 bg-white shadow-sm shadow-white">
+            <nav class="w-full flex items-center justify-between h-16 sm:h-20 px-4 sm:px-6 lg:px-8">
+
+                <div class="font-principal font-bold text-[#003676] sm:text-2xl whitespace-nowrap"><span class="text-orange-500">3A</span>Viagens</div>
+
+                <div id="nav-menu" class="absolute top-0 min-h-screen left-[-100%] min-w-full flex items-center justify-center overflow-hidden transition-all duration-300 ease-in-out backdrop-blur-sm bg-white/20
+                lg:static lg:min-h-fit lg:bg-transparent lg:w-auto">
+                    <ul class="flex flex-col items-center gap-8 lg:flex-row text-[#003676]">
+                        <li>
+                            <a href="#servicos" class="nav-link">Serviços</a>
+                        </li>
+                        <li>
+                            <a href="#sobre" class="nav-link">Sobre Nós</a>
+                        </li>
+                        <li>
+                            <a href="#destinos" class="nav-link">Destinos</a>
+                        </li>
+                        <li>
+                            <a href="#avaliacoes" class="nav-link">Avaliações</a>
+                        </li>
+                        <li>
+                            <a href="#contato" class="nav-link">Contato</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="text-xl sm:text-3xl cursor-pointer z-50 lg:hidden">
+                    <i class="ri-menu-4-line text-[#003676]" id="hamburguer"></i>
+                </div>
+            </nav>
+        </header>
+
+        <main class="pt-16 sm:pt-20">
+            <section id="home" class="relative h-[600px] sm:min-h-[600px]w-full flex items-center overflow-hidden">
+
+                <img src="./assets/airplane.png" alt="home_image" class="absolute inset-0 w-full h-full object-cover 
+                object-[65%_center] -z-10">
+
+                <div class="absolute inset-0 bg-white/15 -z-10"></div>
+
+                <div class="container mx-auto px-4 z-10">
+                <div class="max-w-2xl">
+                    
+                    <h1 class="text-4xl md:text-6xl font-bold leading-tight mt-5">
+                        <span class="text-[#003676]">Sua jornada dos <br> sonhos </span><span class="text-orange-500">começa aqui!</span>
+                    </h1>
+                    <p class="mt-4 text-sm sm:text-base leading-relaxed text-white/90">
+                        Especialistas em viagens nacionais e internacionais <br>
+                        Atendimento humanizado e personalizado para realizar seus sonhos
+                    </p>
+
+                    <div class="mt-10 flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+                        <button class="w-full sm:w-auto px-6 py-3 rounded-md text-sm font-semibold bg-orange-500 text-white hover:bg-orange-600 transition-colors cursor-pointer"
+                        id="planBtn">
+                            Planejar Viagem
+                        </button>
+
+                        <button class="w-full sm:w-auto px-6 py-3 rounded-md text-sm font-semibold border bg-white/10 border-white text-white hover:bg-white/20 transition-colors cursor-pointer">
+                           <a href="#contato">Falar com Especialista</a>
+                        </button>
+                    </div>
+
+                    <!--METRICAS-->
+                    <div class="flex flex-row lg:flex-col items-center lg:items-start gap-3 sm:gap-6 text-xs text-white/90 mt-2">
+                        <div class="flex items-center gap-2 bg-white/15 backdrop-blur-sm rounded-full px-4 py-2">
+                            <i class="ri-heart-line"></i>
+                            <span>+1000 clientes satisfeitos</span>
+                        </div>
+
+                        <div class="sm:block lg:hidden h-4 w-px bg-white/30"></div>
+
+                        <div class="flex items-center gap-2 bg-white/15 backdrop-blur-sm rounded-full px-4 py-2">
+                            <span>3 anos de experiência</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-2 flex gap-6 text-white text-lg">
+                        <i class="ri-facebook-fill cursor-pointer hover:text-orange-500"></i>
+                        <i class="ri-twitter-fill cursor-pointer hover:text-orange-500"></i>
+                        <i class="ri-instagram-fill cursor-pointer hover:text-orange-500"></i>
+                        <i class="ri-linkedin-fill cursor-pointer hover:text-orange-500"></i>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MODAL FORM-->
+            <div
+                id="travelModal"
+                class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 px-4"
+            >
+                <div class="bg-white rounded-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto relative p-6">
+
+                    <button
+                        id="closeModal"
+                        class="absolute top-4 right-4 text-gray-500 hover:text-gray-800"
+                        >
+                        ✕
+                    </button>
+
+                    <div class="text-center mb-6">
+                        <h2 class="text-2xl font-bold text-[#003676]">
+                            Planeje sua viagem
+                        </h2>
+                        <p class="text-sm text-gray-600 mt-1">
+                            Preencha os dados abaixo para criarmos o plano perfeito para você.
+                        </p>
+                    </div>
+
+                    <form id="travelForm" class="space-y-4">
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <input
+                                id="modal-name"
+                                type="text"
+                                placeholder="Nome completo"
+                                required
+                                class="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-orange-500"
+                            />
+
+                            <input
+                                id="modal-phone"
+                                type="tel"
+                                placeholder="Telefone"
+                                required
+                                class="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-orange-500"
+                            />
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <input 
+                                id="modal-origin"
+                                type="text"
+                                placeholder="Aeroporto de origem"
+                                required
+                                class="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-orange-500">
+
+                            <input
+                                id="modal-destination"
+                                type="text"
+                                placeholder="Destino desejado"
+                                required
+                                class="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-orange-500"
+                            />
+                        </div>
+
+                        <label class="text-sm">Data da viagem</label>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">  
+                            <input
+                                id="modal-date"
+                                type="date"
+                                required
+                                class="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-orange-500"
+                            />
+                            
+                            <input
+                                id="modal-people"
+                                type="number"
+                                min="1"
+                                placeholder="Número de pessoas"
+                                required
+                                class="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-orange-500"
+                            />
+                        </div>
+
+                        <textarea
+                            id="modal-message"
+                            rows="4"
+                            placeholder="Mensagem ou observações"
+                            class="w-full border rounded-lg px-3 py-2 focus:ring-2 focus:ring-orange-500 resize-none"
+                        ></textarea>
+
+                        <div class="flex justify-end pt-4">
+                            <button
+                                type="submit"
+                                class="bg-orange-500 text-white px-8 py-3 rounded-lg hover:opacity-90"
+                                >
+                                Enviar solicitação
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!--SERVICOS-->
+            <section id="servicos" class="bg-gray-50">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    
+                    <div class="text-center mb-16">
+                        <h2 class="text-3xl font-bold mb-3">Nossos Serviços</h2>
+                        <p class="text-sm sm:text-base text-gray-600 max-w-3xl mx-auto">
+                            Oferecemos uma gama completa de serviços para tornar sua viagem inesquecível
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                        <div class="card">
+                            <div class="w-12 h-12 rounded-lg bg-orange-500 flex items-center justify-center mb-4">
+                                <i class="ri-plane-line text-white text-xl"></i>
+                            </div>
+
+                            <h3 class="card-title">Passagens Aéreas</h3>
+
+                            <p class="card-description">
+                                Nacionais e internacionais com os melhores preços e condições de pagamento.
+                            </p>
+
+                            <ul class="card-list">
+                                <li class="card-list-item">
+                                    <span class="card-dot"></span>
+                                    Voos nacionais
+                                </li>
+                                <li class="card-list-item">
+                                    <span class="card-dot"></span>
+                                    Voos internacionais
+                                </li>
+                                <li class="card-list-item">
+                                    <span class="card-dot"></span>
+                                    Parcelamento facilitado
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="card">
+                            <div class="w-12 h-12 rounded-lg bg-orange-500 flex items-center justify-center mb-4">
+                                <i class="ri-box-3-fill text-white text-xl"></i>
+                            </div>
+
+                            <h3 class="card-title">Pacotes de Viagem</h3>
+                            <p class="card-description">Pacotes completos personalizados para diferentes perfis de viajantes.</p>
+
+                            <ul class="card-list">
+                                <li class="card-list-item">
+                                    <span class="card-dot"></span>
+                                    Hospedagens
+                                </li>
+                                <li class="card-list-item">
+                                    <span class="card-dot"></span>
+                                    Passeios
+                                </li>
+                                <li class="card-list-item">
+                                    <span class="card-dot"></span>
+                                    Atendimento dedicado
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="card">
+                            <div class="w-12 h-12 rounded-lg bg-orange-500 flex items-center justify-center mb-4">
+                                <i class="ri-car-line text-white text-xl"></i>
+                            </div>
+
+                            <h3 class="card-title">Aluguel de Carros</h3>
+                            <p class="card-description">Parcerias com locadoras confiáveis para sua viagem ser ainda mais prática.                        </p>
+
+                            <ul class="card-list">
+                                <li class="card-list-item">
+                                    <span class="card-dot"></span>
+                                    Preços competitivos
+                                </li>
+                                <li class="card-list-item">
+                                    <span class="card-dot"></span>
+                                    Reserva com antecedência
+                                </li>
+                                <li class="card-list-item">
+                                    <span class="card-dot"></span>
+                                    Diversos modelos disponíveis
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="card">
+                            <div class="w-12 h-12 rounded-lg bg-orange-500 flex items-center justify-center mb-4">
+                                <i class="ri-pass-valid-line text-white text-xl"></i>
+                            </div>
+
+                            <h3 class="card-title">Vistos e Documentos</h3>
+                            <p class="card-description">Orientação para obtenção de vistos e documentos de viagem.</p>
+
+                            <ul class="card-list">
+                                <li class="card-list-item">
+                                    <span class="card-dot"></span>
+                                    Dúvidas sobre vistos
+                                </li>
+                                <li class="card-list-item">
+                                    <span class="card-dot"></span>
+                                    Suporte no preenchimento
+                                </li>
+                                <li class="card-list-item">
+                                    <span class="card-dot"></span>
+                                    Checklist documental
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="card">
+                            <div class="w-12 h-12 rounded-lg bg-orange-500 flex items-center justify-center mb-4">
+                                <i class="ri-ship-fill text-white text-xl"></i>
+                            </div>
+
+                            <h3 class="card-title">Cruzeiros</h3>
+                            <p class="card-description">Experiências inesquecíveis em cruzeiros nacionais e internacionais.</p>
+
+                            <ul class="card-list">
+                                <li class="card-list-item">
+                                    <span class="card-dot"></span>
+                                    Cruzeiros temáticos
+                                </li>
+                                    <li class="card-list-item">
+                                    <span class="card-dot"></span>
+                                    Saídas do Brasil
+                                </li>
+                                    <li class="card-list-item">
+                                    <span class="card-dot"></span>
+                                    Atendimento exclusivo
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="card">
+                            <div class="w-12 h-12 rounded-lg bg-orange-500 flex items-center justify-center mb-4">
+                                <i class="ri-hotel-bed-line text-white text-xl"></i>
+                            </div>
+
+                            <h3 class="card-title">Hospedagens e Traslados</h3>
+                            <p class="card-description">Seleção de acomodações e transporte com conforto, segurança e economia.                        </p>
+
+                            <ul class="card-list">
+                                <li class="card-list-item">
+                                    <span class="card-dot"></span>
+                                    Hotéis e pousadas
+                                </li>
+                                <li class="card-list-item">
+                                    <span class="card-dot"></span>
+                                    Traslados privativos
+                                </li>
+                                <li class="card-list-item">
+                                    <span class="card-dot"></span>
+                                    Parcerias com redes renomadas
+                                </li>
+                            </ul>
+                        </div>
+                    </div>  
+                </div>
+            </section>
+
+            <!-- SOBRE NÓS -->
+            <section id="sobre" class="bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+
+                        <div>
+                            <h2 class="text-3xl font-bold mb-6 text-[#003676]">
+                            Atendimento Humanizado que Faz a Diferença
+                            </h2>
+
+                            <p class="text-sm sm:text-base text-gray-600 mb-8">
+                            Acreditamos que viajar é muito mais do que sair de um lugar para outro.
+                            É sobre criar memórias, realizar sonhos e viver experiências transformadoras.
+                            Por isso, nossa equipe da 3A Viagens está sempre ao seu lado para tornar sua jornada especial.
+                            </p>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+
+                            <!-- CARD -->
+                            <div class="flex items-start gap-3">
+                                <div class="w-10 h-10 rounded-lg bg-orange-500 flex items-center justify-center shrink-0">
+                                <i class="ri-heart-line text-white text-xl"></i>
+                                </div>
+                                <div>
+                                <h3 class="font-semibold text-[#003676] mb-1">
+                                    Atendimento Personalizado
+                                </h3>
+                                <p class="text-xs sm:text-sm text-gray-600">
+                                    Cada cliente é único. Desenvolvemos soluções sob medida para suas necessidades específicas.
+                                </p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3">
+                                <div class="w-10 h-10 rounded-lg bg-orange-500 flex items-center justify-center shrink-0">
+                                <i class="ri-team-fill text-white text-xl"></i>
+                                </div>
+                                <div>
+                                <h3 class="font-semibold text-[#003676] mb-1">
+                                    Equipe Especializada
+                                </h3>
+                                <p class="text-xs sm:text-sm text-gray-600">
+                                    Nossa equipe tem experiência e está sempre pronta para ajudar você.
+                                </p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3">
+                                <div class="w-10 h-10 rounded-lg bg-orange-500 flex items-center justify-center shrink-0">
+                                <i class="ri-time-line text-white text-xl"></i>
+                                </div>
+                                <div>
+                                <h3 class="font-semibold text-[#003676] mb-1">
+                                    Suporte 24/7
+                                </h3>
+                                <p class="text-xs sm:text-sm text-gray-600">
+                                    Estamos disponíveis quando você precisar, antes, durante e após sua viagem.
+                                </p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3">
+                                <div class="w-10 h-10 rounded-lg bg-orange-500 flex items-center justify-center shrink-0">
+                                <i class="ri-shield-fill text-white text-xl"></i>
+                                </div>
+                                <div>
+                                <h3 class="font-semibold text-[#003676] mb-1">
+                                    Confiança e Segurança
+                                </h3>
+                                <p class="text-xs sm:text-sm text-gray-600">
+                                    Trabalhamos apenas com parceiros confiáveis para garantir sua tranquilidade.
+                                </p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="relative">
+                        <img 
+                            src="./assets/3ATeam.png"
+                            alt="Equipe de atendimento da 3A Viagens"
+                            class="rounded-lg shadow-xl w-full h-auto object-cover"
+                        >
+
+                        <!-- overlay-->
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent rounded-lg"></div>
+
+                        <!-- BADGE -->
+                        <div class="absolute -bottom-8 right-0 bg-white rounded-lg p-4 shadow-lg">
+                            <div class="flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-orange-500"></span>
+                            <span class="text-sm font-semibold">Online agora</span>
+                            </div>
+                            <p class="text-xs text-gray-600 mt-1">
+                            Nossa equipe está pronta para te atender
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!--DESTINOS-->
+            <section id="destinos" class="bg-gray-50">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                    <div class="text-center mb-16">
+                        <h2 class="text-3xl lg:text-4xl font-bold mb-4 text-[#003676]">
+                            Destinos Populares
+                        </h2>
+                        <p class="text-sm sm:text-base text-gray-600 max-w-3xl mx-auto">
+                            Descubra os destinos mais procurados pelos nossos clientes e viva experiências inesquecíveis
+                        </p>
+                    </div>
+
+                    <!-- GRID -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                        <!-- CARD -->
+                        <div class="bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-2">
+
+                            <!-- IMAGEM -->
+                            <div class="relative overflow-hidden">
+                                <img
+                                    src="./assets/gramado.jpg"
+                                    alt="Gramado"
+                                    class="w-full h-48 object-cover transition-transform duration-300 hover:scale-105"
+                                >
+
+                                <!-- BADGE NOTA -->
+                                <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm rounded-full px-3 py-1">
+                                    <div class="flex items-center gap-1">
+                                        <i class="ri-star-fill text-yellow-500 text-sm"></i>
+                                        <span class="text-sm font-medium">4.8</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- CONTEÚDO -->
+                            <div class="p-6">
+                                <div class="flex items-center gap-2 mb-2 text-sm text-gray-600">
+                                    <i class="ri-map-pin-2-fill text-orange-500"></i>
+                                    <span>Rio Grande do Sul</span>
+                                </div>
+
+                                <h3 class="text-xl font-bold mb-2 text-[#003676]">
+                                    Gramado
+                                </h3>
+
+                                <p class="text-sm text-gray-600 leading-relaxed">
+                                    Charme europeu no coração do Brasil com paisagens deslumbrantes
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-2">
+
+                            <div class="relative overflow-hidden">
+                                <img src="./assets/cancun.jpg" alt="Cancún"
+                                    class="w-full h-48 object-cover transition-transform duration-300 hover:scale-105">
+
+                                <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm rounded-full px-3 py-1">
+                                    <div class="flex items-center gap-1">
+                                        <i class="ri-star-fill text-yellow-500 text-sm"></i>
+                                        <span class="text-sm font-medium">4.6</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="p-6">
+                                <div class="flex items-center gap-2 mb-2 text-sm text-gray-600">
+                                    <i class="ri-map-pin-2-fill text-orange-500"></i>
+                                    <span>México</span>
+                                </div>
+
+                                <h3 class="text-xl font-bold mb-2 text-[#003676]">Cancún</h3>
+
+                                <p class="text-sm text-gray-600 leading-relaxed">
+                                    Praias paradisíacas do Caribe com cultura maia fascinante
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-2">
+                            <div class="relative overflow-hidden">
+                                <img src="./assets/londres.jpg" alt="Londres"
+                                    class="w-full h-48 object-cover transition-transform duration-300 hover:scale-105">
+
+                                <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm rounded-full px-3 py-1">
+                                    <div class="flex items-center gap-1">
+                                        <i class="ri-star-fill text-yellow-500 text-sm"></i>
+                                        <span class="text-sm font-medium">5.0</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="p-6">
+                                <div class="flex items-center gap-2 mb-2 text-sm text-gray-600">
+                                    <i class="ri-map-pin-2-fill text-orange-500"></i>
+                                    <span>Inglaterra</span>
+                                </div>
+
+                                <h3 class="text-xl font-bold mb-2 text-[#003676]">Londres</h3>
+
+                                <p class="text-sm text-gray-600 leading-relaxed">
+                                    História milenar, cultura vibrante e ícones mundialmente famosos.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-2">
+                            <div class="relative overflow-hidden">
+                                <img src="./assets/fernando-de-noronha.jpg" alt="Fernando de Noronha"
+                                    class="w-full h-48 object-cover transition-transform duration-300 hover:scale-105">
+
+                                <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm rounded-full px-3 py-1">
+                                    <div class="flex items-center gap-1">
+                                        <i class="ri-star-fill text-yellow-500 text-sm"></i>
+                                        <span class="text-sm font-medium">4.9</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="p-6">
+                                <div class="flex items-center gap-2 mb-2 text-sm text-gray-600">
+                                    <i class="ri-map-pin-2-fill text-orange-500"></i>
+                                    <span>Brasil</span>
+                                </div>
+
+                                <h3 class="text-xl font-bold mb-2 text-[#003676]">Fernando de Noronha</h3>
+
+                                <p class="text-sm text-gray-600 leading-relaxed">
+                                    Paraíso ecológico com praias cristalinas e vida marinha exuberante
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-2">
+                            <div class="relative overflow-hidden">
+                                <img src="./assets/paris.jpg" alt="Paris"
+                                    class="w-full h-48 object-cover transition-transform duration-300 hover:scale-105">
+
+                                <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm rounded-full px-3 py-1">
+                                    <div class="flex items-center gap-1">
+                                        <i class="ri-star-fill text-yellow-500 text-sm"></i>
+                                        <span class="text-sm font-medium">4.7</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="p-6">
+                                <div class="flex items-center gap-2 mb-2 text-sm text-gray-600">
+                                    <i class="ri-map-pin-2-fill text-orange-500"></i>
+                                    <span>França</span>
+                                </div>
+
+                                <h3 class="text-xl font-bold mb-2 text-[#003676]">Paris</h3>
+
+                                <p class="text-sm text-gray-600 leading-relaxed">
+                                    Cidade luz com arte, cultura e gastronomia incomparáveis
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-lg transition-all duration-300 hover:-translate-y-2">
+                            <div class="relative overflow-hidden">
+                                <img src="./assets/porto.jpg" alt="Porto"
+                                    class="w-full h-48 object-cover transition-transform duration-300 hover:scale-105">
+
+                                <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm rounded-full px-3 py-1">
+                                    <div class="flex items-center gap-1">
+                                        <i class="ri-star-fill text-yellow-500 text-sm"></i>
+                                        <span class="text-sm font-medium">4.7</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="p-6">
+                                <div class="flex items-center gap-2 mb-2 text-sm text-gray-600">
+                                    <i class="ri-map-pin-2-fill text-orange-500"></i>
+                                    <span>Portugal</span>
+                                </div>
+
+                                <h3 class="text-xl font-bold mb-2 text-[#003676]">Porto</h3>
+
+                                <p class="text-sm text-gray-600 leading-relaxed">
+                                    Capital portuguesa com tradição, modernidade e vista para o oceano
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!--AVALIACOES-->
+            <section id="avaliacoes" class="bg-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-16">
+                        <h2 class="text-3xl md:text-4xl font-bold text-[#003676] mb-4">
+                            O que nossos clientes dizem
+                        </h2>
+                        <p class="text-gray-600 max-w-2xl mx-auto">
+                            Experiências reais de quem confiou na 3A Viagens para realizar seus sonhos
+                        </p>
+                    </div>
+
+                    <div class="relative">
+
+                        <button
+                            id="prevBtn"
+                            class="hidden lg:flex absolute -left-6 top-1/2 -translate-y-1/2
+                                w-10 h-10 rounded-full bg-white shadow-md
+                                items-center justify-center hover:bg-gray-100 z-10">
+                            ‹
+                        </button>
+
+                        <!-- Carrossel -->
+                        <div id="reviewsCarousel" class="flex gap-6 overflow-x-auto snap-x snap-mandatory pb-6" >
+
+                            <!-- Card -->
+                            <div class="snap-start w-[300px] sm:w-[340px] lg:w-[360px] flex-shrink-0 bg-white rounded-xl shadow-sm border-gray-200">
+
+                                <div class="relative h-48">
+                                    <img
+                                        src="./assets/fernanda-souza.jpeg"
+                                        alt="Viagem de Fernanda"
+                                        class="w-full h-full object-cover rounded-t-xl"
+                                    >
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+
+                                    <div class="absolute top-4 right-4 bg-white/90 text-yellow-400 rounded-full px-3 py-1 flex gap-1">
+                                        ★★★★★
+                                    </div>
+                                </div>
+
+                                <div class="p-6">
+                                    <p class="text-sm italic text-gray-700 line-clamp-4 mb-4">
+                                        "Estou passando pra agradecer pela atenção e pelo carinho que teve conosco.
+                                        Foi incrível, estava tudo perfeito!"
+                                    </p>
+
+                                    <div class="border-t pt-4">
+                                        <p class="font-semibold text-[#003676]">Fernanda Souza</p>
+                                        <p class="text-xs text-gray-500 mb-2">Rio de Janeiro, RJ</p>
+                                        <span class="inline-block text-xs bg-orange-500 text-white px-3 py-1 rounded-full">
+                                            Pacote de viagem
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Card -->
+                            <div class="snap-start w-[300px] sm:w-[340px] lg:w-[360px] flex-shrink-0 bg-white rounded-xl shadow-sm border-gray-200">
+
+                                <div class="relative h-48">
+                                    <img
+                                        src="./assets/beatriz-souza.jpeg"
+                                        alt="Viagem de Beatriz"
+                                        class="w-full h-full object-cover rounded-t-xl"
+                                    >
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+
+                                    <div class="absolute top-4 right-4 bg-white/90 text-yellow-400 rounded-full px-3 py-1 flex gap-1">
+                                        ★★★★★
+                                    </div>
+                                </div>
+
+                                <div class="p-6">
+                                    <p class="text-sm italic text-gray-700 line-clamp-4 mb-4">
+                                        "Viagem maravilhosa! Vocês foram super atenciosos, amamos tudo e agradecemos muito, prontos para a próxima!"
+                                    </p>
+
+                                    <div class="border-t pt-4">
+                                        <p class="font-semibold text-[#003676]">Beatriz Souza</p>
+                                        <p class="text-xs text-gray-500 mb-2">Belo Horizonte, MG</p>
+                                        <span class="inline-block text-xs bg-orange-500 text-white px-3 py-1 rounded-full">
+                                            Pacote de viagem
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card -->
+                            <div class="snap-start w-[300px] sm:w-[340px] lg:w-[360px] flex-shrink-0 bg-white rounded-xl shadow-sm border-gray-200">
+
+                                <div class="relative h-48">
+                                    <img
+                                        src="./assets/renata-pinheiro.jpeg"
+                                        alt="Viagem de Renata"
+                                        class="w-full h-full object-cover rounded-t-xl"
+                                    >
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+
+                                    <div class="absolute top-4 right-4 bg-white/90 text-yellow-400 rounded-full px-3 py-1 flex gap-1">
+                                        ★★★★★
+                                    </div>
+                                </div>
+
+                                <div class="p-6">
+                                    <p class="text-sm text-gray-700 italic leading-relaxed max-h-[220px] overflow-y-auto pr-2">
+                                        "Passando para agradecer a 3A Viagens por mais um excelente trabalho, me deixam muito a vontade em tudo que propõem em fazer, sempre conseguindo os melhores dias, acentos e preço. Obrigado, confio em vocês de olhos fechados. Rumo a mais um sonho com a 3A Viagens! ✈️❤️"
+                                    </p>
+
+                                    <div class="border-t pt-2">
+                                        <p class="font-semibold text-[#003676]">Renata Pinheiro</p>
+                                        <p class="text-xs text-gray-500 mb-2">São Paulo, SP</p>
+                                        <span class="inline-block text-xs bg-orange-500 text-white px-3 py-1 rounded-full">
+                                            Passagens aéreas
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <button
+                            id="nextBtn"
+                            class="hidden lg:flex absolute -right-6 top-1/2 -translate-y-1/2
+                                w-10 h-10 rounded-full bg-white shadow-md
+                                items-center justify-center hover:bg-gray-100 z-10">
+                            ›
+                        </button>
+
+                    </div>    
+                </div>
+            </section>
+
+            <!--CONTATO-->
+            <section id="contato" class="bg-gray-50">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                    <div class="text-center mb-16">
+                        <h2 class="text-3xl lg:text-4xl font-bold mb-4 text-[#003676]">
+                            Informações de Contato
+                        </h2>
+                        <p class="text-sm sm:text-base text-gray-600 max-w-3xl mx-auto">
+                            Entre em contato conosco e planeje sua próxima viagem com o atendimento personalizado da 3A Viagens
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
+
+                        <div class="space-y-6">
+
+                            <!-- Formulário -->
+                            <div class="bg-white rounded-xl border-gray-200 shadow-sm">
+                                <div class="p-6">
+                                    <h3 class="text-lg font-semibold text-[#003676]">
+                                        Envie sua mensagem
+                                    </h3>
+                                </div>
+
+                                <div class="p-6">
+                                    <form 
+                                        action="mailto:contato@3aviagens.com"
+                                        method="POST"
+                                        enctype="text/plain"
+                                        class="space-y-5"
+                                    >
+                                    
+                                        <div>
+                                            <label class="block text-sm font-medium mb-1">Nome completo</label>
+                                            <input
+                                                type="text"
+                                                name="Nome"
+                                                placeholder="Seu nome completo"
+                                                required
+                                                class="w-full rounded-lg border px-4 py-2 focus:ring-2 focus:ring-orange-500 outline-none"
+                                            />
+                                        </div>
+
+                                        <div>
+                                            <label class="block text-sm font-medium mb-1">E-mail</label>
+                                            <input
+                                                type="email"
+                                                name="Email"
+                                                placeholder="seu@email.com"
+                                                required
+                                                class="w-full rounded-lg border px-4 py-2 focus:ring-2 focus:ring-orange-500 outline-none"
+                                            />
+                                        </div>
+
+                                        <div>
+                                            <label class="block text-sm font-medium mb-1">Telefone</label>
+                                            <input
+                                                type="tel"
+                                                name="Telefone"
+                                                placeholder="(11) 99999-9999"
+                                                required
+                                                class="w-full rounded-lg border px-4 py-2 focus:ring-2 focus:ring-orange-500 outline-none"
+                                            />
+                                        </div>
+
+                                        <div>
+                                            <label class="block text-sm font-medium mb-1">Mensagem</label>
+                                            <textarea
+                                                name="Mensagem"
+                                                rows="5"
+                                                placeholder="Como podemos ajudá-lo com sua viagem?"
+                                                required
+                                                class="w-full rounded-lg border px-4 py-2 resize-none focus:ring-2 focus:ring-orange-500 outline-none"
+                                            ></textarea>
+                                        </div>
+
+                                        <button
+                                            type="submit"
+                                            class="w-full bg-orange-500 text-white py-3 rounded-lg font-medium hover:opacity-90 flex items-center justify-center gap-2"
+                                            >
+                                            <i class="ri-send-plane-fill"></i>
+                                            Enviar mensagem
+                                        </button>
+
+                                    </form>
+                                </div>
+                            </div>
+
+                            <!-- Endereço -->
+                            <div class="bg-white rounded-xl border-gray-200 shadow-sm p-6">
+                                <div class="flex items-start gap-3">
+                                    <div class="p-2 rounded-full bg-[#003676]">
+                                        <i class="ri-map-pin-fill text-white"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-semibold text-[#003676]">Nosso endereço</h3>
+                                        <p class="text-gray-600 text-sm">
+                                            Av. Manoel Goulart, 505<br>
+                                            Vila Nova, Presidente Prudente - SP<br>
+                                            CEP: 19010-270
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Coluna direita -->
+                        <div class="space-y-6">
+
+                            <!-- WhatsApp -->
+                            <div class="bg-white rounded-xl border-gray-200 shadow-sm p-6 flex flex-col gap-4 sm:flex-row sm:justify-between sm:items-center">
+                                <div class="flex items-center gap-3">
+                                    <div class="p-2 rounded-full bg-[#25D366]">
+                                        <i class="ri-whatsapp-line text-white"></i>
+                                    </div>
+                                <div>
+                                    <h3 class="font-semibold text-[#003676]">WhatsApp</h3>
+                                    <p class="text-sm text-gray-600 break-all sm:break-normal">(18) 99804-1808</p>
+                                </div>
+                            </div>
+                            <a
+                                href="https://wa.me/5518998041808"
+                                target="_blank"
+                                class="bg-[#25D366] text-white px-4 py-2 rounded-lg text-sm hover:opacity-90 w-full sm:w-auto text-center"
+                                >
+                                Conversar
+                            </a>
+                            </div>
+
+                            <!-- Email -->
+                            <div class="bg-white rounded-xl border-gray-200 shadow-sm p-6 flex flex-col gap-4
+                            sm:flex-row sm:justify-between sm:items-center">
+                                <div class="flex items-center gap-3">
+                                    <div class="p-2 rounded-full bg-[#0A66C2]">
+                                        <i class="ri-mail-fill text-white"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-semibold text-[#003676]">E-mail</h3>
+                                        <p class="text-sm text-gray-600 break-all sm:break-normal">contato@3aviagens.com</p>
+                                    </div>
+                                </div>
+                                <a
+                                    href="mailto:contato@3aviagens.com"
+                                    class="bg-[#0A66C2] text-white px-4 py-2 rounded-lg text-sm hover:opacity-90 w-full sm:w-auto text-center"
+                                    >
+                                    Enviar
+                                </a>
+                            </div>
+
+                            <!-- Instagram -->
+                            <div class="bg-white rounded-xl border-gray-200 shadow-sm p-6 flex flex-col gap-4
+                            sm:flex-row sm:justify-between sm:items-center">
+                                <div class="flex items-center gap-3">
+                                    <div class="p-2 rounded-full bg-[#E4405F]">
+                                        <i class="ri-instagram-line text-white"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-semibold text-[#003676]">Instagram</h3>
+                                        <p class="text-sm text-gray-600 break-all sm:break-normal">@3aviagens</p>
+                                    </div>
+                                </div>
+                                <a
+                                    href="https://instagram.com/3aviagens"
+                                    target="_blank"
+                                    class="bg-[#E4405F] text-white px-4 py-2 rounded-lg text-sm hover:opacity-90 w-full sm:w-auto text-center"
+                                    >
+                                    Seguir
+                                </a>
+                            </div>
+
+                            <!-- Mapa -->
+                            <div class="bg-white rounded-xl border-gray-200 shadow-sm overflow-hidden">
+
+                                <iframe
+                                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3696.021496096547!2d-51.389557!3d-22.1251561!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9493f543e8717d39%3A0x9248b498092e08f2!2s3A%20Viagens!5e0!3m2!1spt-BR!2sbr!4v1753995107795"
+                                    class="w-full h-106 border-0"
+                                    loading="lazy"
+                                    referrerpolicy="no-referrer-when-downgrade"
+                                    allowfullscreen>
+                                </iframe>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="text-white bg-[#003676]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+                    <!-- Empresa -->
+                    <div>
+                        <h3 class="text-xl font-semibold mb-4">3A Viagens</h3>
+                        <p class="text-white mb-6 text-sm">
+                            Planejamos com você, sonhamos com você.
+                            Sua jornada dos sonhos começa aqui.
+                        </p>
+
+                        <div class="flex space-x-4">
+                            <a href="#" class="hover:text-orange-500">
+                                <i class="ri-twitter-fill text-lg"></i>
+                            </a>
+                            <a href="https://www.facebook.com/p/3A-viagens-100090772605638/" class="hover:text-orange-400">
+                                <i class="ri-facebook-fill text-lg"></i>
+                            </a>
+                            <a href="https://www.instagram.com/3aviagens/" class="hover:text-orange-500">
+                                <i class="ri-instagram-fill text-lg"></i>
+                            </a>
+                            <a href="#" class="hover:text-orange-500">
+                                <i class="ri-linkedin-fill text-lg"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Serviços -->
+                    <div>
+                        <h4 class="text-md font-semibold mb-4">Serviços</h4>
+                        <ul class="space-y-2 text-blue-200 text-sm">
+                            <li>Passagens Aéreas</li>
+                            <li>Pacotes de Viagem</li>
+                            <li>Aluguel de Carros</li>
+                            <li>Vistos e Documentos</li>
+                            <li>Migração Portugal</li>
+                        </ul>
+                    </div>
+
+                    <!-- Links rápidos -->
+                    <div>
+                        <h4 class="text-md font-semibold mb-4">Links Rápidos</h4>
+                        <ul class="space-y-2 text-blue-200 text-sm">
+                            <li><a href="#inicio" class="hover:text-white">Início</a></li>
+                            <li><a href="#destinos" class="hover:text-white">Destinos</a></li>
+                            <li><a href="#avaliacoes" class="hover:text-white">Avaliações</a></li>
+                            <li><a href="#contato" class="hover:text-white">Contato</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Contato -->
+                    <div>
+                        <h4 class="text-md font-semibold mb-4">Contato</h4>
+
+                        <div class="space-y-3 text-blue-200 text-sm">
+                            <div class="flex items-center gap-3">
+                                <i class="ri-phone-fill"></i>
+                                <span>(18) 99804-1808</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i class="ri-mail-fill"></i>
+                                <span>contato@3aviagens.com.br</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i class="ri-map-pin-fill"></i>
+                                <span>Presidente Prudente, SP - Brasil</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i class="ri-time-fill"></i>
+                                <span>Seg-Sex: 8h às 18h</span>
+                            </div>
+                        </div>
+
+                        <a
+                            href="https://wa.me/5518998041808?text=Olá,%20gostaria%20de%20falar%20com%20um%20especialista%20em%20viagens"
+                            target="_blank"
+                            class="block w-full my-4 bg-orange-500 rounded-lg hover:opacity-90 transition"
+                        >
+                            <div class="h-8 flex items-center justify-center text-white text-sm font-semibold">
+                                Fale Conosco Agora
+                            </div>
+                        </a>    
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Barra inferior -->
+            <div class="bg-[#02224b] py-6">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-blue-300 text-sm">
+                        © 2025 3a Consultoria de Viagens Ltda. Todos os direitos reservados.
+                    </p>
+                    <p class="text-blue-300 text-sm mt-2 md:mt-0">
+                        CNPJ: 49.362.944/0001-06
+                    </p>
+                </div>
+            </div>
+        </footer>
+
+        <script type="module" src="/main.js"></script>
+    </body>
+</html>

@@ -1,0 +1,59 @@
+@import url("https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-principal: "Lexend", sans-serif;
+}
+
+body {
+  font-family: var(--font-principal);
+  /*background: #003676;*/
+  @apply tracking-wider text-[#003676]; /*espaçamento entre letras*/
+}
+
+section {
+    @apply py-20 md:py-28;
+}
+
+h1 {
+    @apply text-3xl md:text-4xl xl:text-5xl font-bold;
+}
+
+.nav-link{
+    @apply text-lg font-bold duration-100;
+}
+
+.nav-link:hover{
+    @apply text-orange-400
+}
+
+@layer components {
+  .card {
+    @apply bg-white rounded-xl border border-gray-200 p-6 transition-shadow duration-300;
+  }
+
+  .card:hover {
+    @apply shadow-lg;
+  }
+
+  .card-title {
+    @apply text-xl font-semibold text-[#003676] mb-2;
+  }
+
+  .card-description {
+    @apply text-sm text-gray-600 mb-4;
+  }
+
+  .card-list {
+    @apply space-y-2;
+  }
+
+  .card-list-item {
+    @apply flex items-center text-sm text-gray-600;
+  }
+
+  .card-dot {
+    @apply w-2 h-2 rounded-full bg-orange-500 mr-3;
+  }
+}
+
